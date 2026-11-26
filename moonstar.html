@@ -1,0 +1,488 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>星月小站</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<style>
+/* Layout: sticker-style cartoon cards floating on a deep navy night sky, mascots bobbing around a hand-drawn moon. */
+:root {
+  --night: #0b1633;
+  --night-deep: #060d22;
+  --card: #17306e;
+  --card-soft: #1f3c86;
+  --sky: #a9c1ff;
+  --moon: #ffe58a;
+  --blush: #ff9fb8;
+  --ink: #060d22;
+  --text: #eef3ff;
+  --muted: #b4c4f2;
+  --font-display: "Huninn", "Noto Sans TC", "PingFang HK", "Microsoft JhengHei", sans-serif;
+  --font-body: "Noto Sans TC", "PingFang HK", "Microsoft JhengHei", system-ui, sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { background: var(--night); }
+body {
+  margin: 0;
+  background:
+    radial-gradient(1200px 600px at 80% -10%, #1d3a86 0%, transparent 60%),
+    radial-gradient(900px 500px at 0% 20%, #142a63 0%, transparent 65%),
+    var(--night);
+  background-color: var(--night);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.7;
+  padding-block: 24px 48px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+}
+#sky { position: absolute; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+#sky i {
+  position: absolute; width: 4px; height: 4px; border-radius: 50%;
+  background: var(--sky); opacity: .7;
+  animation: twinkle 3.6s ease-in-out infinite;
+}
+@keyframes twinkle { 0%,100% { opacity: .25; transform: scale(.8); } 50% { opacity: .95; transform: scale(1.25); } }
+.wrap { position: relative; z-index: 1; max-width: 1000px; margin: 0 auto; display: grid; gap: 22px; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 400; margin: 0; text-wrap: balance; letter-spacing: .04em; }
+
+/* Hero */
+.hero { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 8px 4px 0; }
+.hero-text { min-width: 0; flex: 1 1 320px; }
+.hero h1 { font-size: clamp(2.2rem, 7vw, 3.6rem); line-height: 1.15; color: var(--moon); text-shadow: 3px 3px 0 var(--ink); }
+.hero p { margin: 10px 0 0; color: var(--muted); max-width: 34em; }
+.datechip {
+  display: inline-block; margin-top: 14px; padding: 4px 16px;
+  background: var(--moon); color: var(--ink); border: 3px solid var(--ink);
+  border-radius: 999px; font-family: var(--font-display); box-shadow: 3px 3px 0 var(--ink);
+}
+.hero-mascots { display: flex; align-items: flex-end; gap: 6px; }
+.bob { animation: bob 3.4s ease-in-out infinite; }
+.bob:nth-child(2) { animation-delay: -1.1s; }
+.bob:nth-child(3) { animation-delay: -2.2s; }
+@keyframes bob { 0%,100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-10px) rotate(3deg); } }
+
+/* Cards */
+.grid { display: grid; gap: 22px; grid-template-columns: 1fr; }
+@media (min-width: 840px) { .grid.two { grid-template-columns: 1fr 1fr; } }
+.card {
+  background: var(--card); border: 3px solid var(--sky); border-radius: 30px;
+  box-shadow: 6px 6px 0 var(--night-deep); padding: 22px 22px 24px; min-width: 0;
+}
+.card h2 { font-size: 1.5rem; color: var(--moon); margin-bottom: 4px; }
+.sub { color: var(--muted); font-size: .92rem; margin: 0 0 14px; }
+.tag {
+  display: inline-block; padding: 1px 12px; border-radius: 999px; font-size: .82rem; font-weight: 500;
+  background: var(--card-soft); border: 2px solid var(--sky); color: var(--text);
+}
+
+/* Moon */
+.moon-row { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
+.moon-svg { width: 200px; max-width: 100%; height: auto; flex: 0 0 auto; }
+.moon-info { flex: 1 1 180px; min-width: 0; }
+.phase-name { font-family: var(--font-display); font-size: 1.9rem; color: var(--moon); line-height: 1.2; }
+.moon-line { margin: 6px 0 0; font-size: .95rem; }
+.bubble {
+  margin-top: 14px; padding: 10px 16px; background: var(--moon); color: var(--ink);
+  border: 3px solid var(--ink); border-radius: 20px; font-weight: 500; position: relative;
+}
+dl.facts { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; margin: 14px 0 0; font-size: .95rem; }
+dl.facts dt { color: var(--muted); }
+dl.facts dd { margin: 0; font-variant-numeric: tabular-nums; }
+
+/* Visibility */
+.scene { width: 100%; height: auto; display: block; border-radius: 22px; border: 3px solid var(--ink); background: #0f2150; }
+.slider-row { margin-top: 16px; }
+label.lab { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-weight: 500; }
+.km { font-family: var(--font-display); font-size: 1.7rem; color: var(--moon); font-variant-numeric: tabular-nums; }
+input[type=range] { width: 100%; margin: 8px 0 0; accent-color: var(--moon); height: 28px; }
+.vis-result { margin-top: 10px; padding: 12px 16px; background: var(--card-soft); border: 3px solid var(--sky); border-radius: 20px; }
+.vis-result strong { font-family: var(--font-display); font-weight: 400; font-size: 1.2rem; color: var(--moon); display: block; }
+.note { font-size: .85rem; color: var(--muted); margin: 10px 0 0; }
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; gap: 8px; padding: 9px 20px; cursor: pointer;
+  font-family: var(--font-display); font-size: 1rem; color: var(--ink); text-decoration: none;
+  background: var(--moon); border: 3px solid var(--ink); border-radius: 999px; box-shadow: 3px 3px 0 var(--ink);
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+.btn:hover { transform: translate(-1px,-2px); box-shadow: 5px 5px 0 var(--ink); }
+.btn:active { transform: translate(2px,2px); box-shadow: 1px 1px 0 var(--ink); }
+.btn.alt { background: var(--sky); }
+.btn:focus-visible, input:focus-visible, a:focus-visible { outline: 3px solid var(--blush); outline-offset: 3px; }
+.btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 14px; }
+
+/* Story */
+.story { display: grid; gap: 18px; grid-template-columns: 1fr; align-items: center; }
+@media (min-width: 640px) { .story { grid-template-columns: 170px 1fr; } }
+.story-star { justify-self: center; width: 150px; max-width: 100%; }
+.story h3 { font-size: 1.8rem; color: var(--moon); margin: 6px 0 8px; }
+.story p { margin: 0 0 10px; }
+.hk-tip { background: var(--night); border: 3px dashed var(--sky); border-radius: 18px; padding: 10px 16px; font-size: .95rem; }
+.hk-tip b { color: var(--blush); font-weight: 700; }
+.story-nav { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
+.dots { display: flex; gap: 6px; flex-wrap: wrap; }
+.dots button {
+  width: 14px; height: 14px; border-radius: 50%; padding: 0; cursor: pointer;
+  background: var(--card-soft); border: 2px solid var(--sky);
+}
+.dots button[aria-current="true"] { background: var(--moon); border-color: var(--ink); transform: scale(1.25); }
+
+/* Links list */
+.links { display: grid; gap: 12px; grid-template-columns: 1fr; margin-top: 8px; }
+@media (min-width: 640px) { .links { grid-template-columns: 1fr 1fr; } }
+.link-card {
+  display: flex; gap: 14px; align-items: center; text-decoration: none; color: var(--text);
+  background: var(--card-soft); border: 3px solid var(--sky); border-radius: 22px; padding: 14px 16px;
+  transition: transform .12s ease;
+}
+.link-card:hover { transform: translateY(-3px); }
+.link-card b { font-family: var(--font-display); font-weight: 400; font-size: 1.15rem; color: var(--moon); display: block; }
+.link-card span.d { font-size: .88rem; color: var(--muted); display: block; line-height: 1.5; }
+.link-card svg { flex: 0 0 auto; }
+.week-h { font-size: 1.2rem; color: var(--moon); margin: 22px 0 10px; }
+.week { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); }
+.day {
+  display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center; cursor: pointer;
+  background: var(--card-soft); color: var(--text); font: inherit; font-size: .9rem; line-height: 1.4;
+  border: 3px solid var(--sky); border-radius: 20px; padding: 10px 8px;
+}
+.day b { font-family: var(--font-display); font-weight: 400; color: var(--moon); font-size: .95rem; }
+.day[aria-current="true"] { background: var(--moon); color: var(--ink); border-color: var(--ink); box-shadow: 3px 3px 0 var(--ink); }
+.day[aria-current="true"] b { color: var(--ink); }
+.day:focus-visible { outline: 3px solid var(--blush); outline-offset: 3px; }
+footer { text-align: center; color: var(--muted); font-size: .85rem; padding: 4px 8px; }
+
+@media (prefers-reduced-motion: reduce) {
+  #sky i, .bob { animation: none; }
+  .btn, .link-card { transition: none; }
+}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="starface" viewBox="0 0 100 100">
+      <polygon points="50,7 62,36 93,38 69,58 78,90 50,72 22,90 31,58 7,38 38,36" fill="currentColor" stroke="#060d22" stroke-width="6" stroke-linejoin="round"/>
+      <ellipse cx="41" cy="51" rx="3.6" ry="4.6" fill="#060d22"/>
+      <ellipse cx="59" cy="51" rx="3.6" ry="4.6" fill="#060d22"/>
+      <circle cx="42.2" cy="49.4" r="1.2" fill="#fff"/>
+      <circle cx="60.2" cy="49.4" r="1.2" fill="#fff"/>
+      <ellipse cx="34" cy="59" rx="4.5" ry="3" fill="#ff9fb8" opacity=".9"/>
+      <ellipse cx="66" cy="59" rx="4.5" ry="3" fill="#ff9fb8" opacity=".9"/>
+      <path d="M45 59 Q50 65 55 59" fill="none" stroke="#060d22" stroke-width="2.8" stroke-linecap="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div id="sky" aria-hidden="true"></div>
+
+<main class="wrap">
+  <header class="hero">
+    <div class="hero-text">
+      <h1>星月小站</h1>
+      <p>每晚抬頭看一看，月亮今日圓不圓、香港夜空看得清不清楚，再聽一個星星背後的小故事。</p>
+      <span class="datechip" id="today">今日</span>
+    </div>
+    <div class="hero-mascots" aria-hidden="true">
+      <svg class="bob" width="64" height="64" viewBox="0 0 100 100" style="color:#ffe58a"><use href="#starface"/></svg>
+      <svg class="bob" width="88" height="88" viewBox="0 0 100 100" style="color:#a9c1ff"><use href="#starface"/></svg>
+      <svg class="bob" width="56" height="56" viewBox="0 0 100 100" style="color:#ffb7cb"><use href="#starface"/></svg>
+    </div>
+  </header>
+
+  <section class="grid two">
+    <article class="card" aria-labelledby="moon-h">
+      <h2 id="moon-h">今日月亮</h2>
+      <p class="sub">按香港日期在這頁計算，屬概算。</p>
+      <div class="moon-row">
+        <svg class="moon-svg" id="moon" viewBox="0 0 200 200" role="img" aria-label="今日月相卡通圖"></svg>
+        <div class="moon-info">
+          <div class="phase-name" id="phase">月相</div>
+          <p class="moon-line" id="illum"></p>
+          <div class="bubble" id="moonsay"></div>
+        </div>
+      </div>
+      <dl class="facts">
+        <dt>月齡</dt><dd id="age"></dd>
+        <dt>下次滿月</dt><dd id="nextfull"></dd>
+        <dt>下次新月</dt><dd id="nextnew"></dd>
+      </dl>
+      <p class="note">月出月入時間請看天文台天文資料，下方有連結。</p>
+    </article>
+
+    <article class="card" aria-labelledby="vis-h">
+      <h2 id="vis-h">夜空能見度</h2>
+      <p class="sub">拉動滑桿，看看不同能見度下星星的樣子。</p>
+      <svg class="scene" id="scene" viewBox="0 0 320 170" role="img" aria-label="能見度示意卡通圖">
+        <rect width="320" height="170" fill="#0f2150"/>
+        <g id="sceneStars">
+          <g style="color:#ffe58a"><use href="#starface" x="26" y="18" width="56" height="56"/></g>
+          <g style="color:#a9c1ff"><use href="#starface" x="120" y="8" width="44" height="44"/></g>
+          <g style="color:#ffb7cb"><use href="#starface" x="205" y="26" width="52" height="52"/></g>
+          <g style="color:#bfe0ff"><use href="#starface" x="262" y="78" width="40" height="40"/></g>
+          <g style="color:#ffe58a"><use href="#starface" x="86" y="86" width="40" height="40"/></g>
+        </g>
+        <g id="haze" opacity="0.3">
+          <ellipse cx="60" cy="140" rx="90" ry="34" fill="#7f93c9"/>
+          <ellipse cx="160" cy="132" rx="110" ry="40" fill="#8fa2d6"/>
+          <ellipse cx="262" cy="142" rx="90" ry="34" fill="#7f93c9"/>
+          <ellipse cx="160" cy="70" rx="170" ry="60" fill="#8fa2d6" opacity=".7"/>
+        </g>
+        <path d="M0 158 L26 140 L50 152 L84 128 L112 150 L148 134 L186 152 L222 126 L256 148 L292 132 L320 150 L320 170 L0 170 Z" fill="#060d22"/>
+      </svg>
+      <div class="slider-row">
+        <label class="lab" for="km"><span>能見度（公里）</span><span class="km" id="kmv">18</span></label>
+        <input type="range" id="km" min="1" max="40" step="1" value="18">
+      </div>
+      <div class="vis-result" aria-live="polite">
+        <strong id="vtitle"></strong>
+        <span id="vtext"></span>
+      </div>
+      <p class="note">滑桿只是示範，頁面不能直接讀取天文台的即時數字。按下面按鈕看最新能見度，再把數字拉到滑桿對照。</p>
+      <div class="btns">
+        <a class="btn" href="https://www.hko.gov.hk/tc/vis/vis_index.shtml" target="_blank" rel="noopener">看天文台即時能見度</a>
+      </div>
+    </article>
+  </section>
+
+  <section class="card" aria-labelledby="story-h">
+    <h2 id="story-h">今日星星小故事</h2>
+    <p class="sub">每天自動換一個，也可以按按鈕多聽幾個。</p>
+    <div class="story">
+      <svg class="story-star bob" id="storyStar" viewBox="0 0 100 100" aria-hidden="true"><use href="#starface"/></svg>
+      <div>
+        <span class="tag" id="stag"></span>
+        <h3 id="stitle"></h3>
+        <p id="stext"></p>
+        <div class="hk-tip"><b>香港看得到嗎？</b> <span id="stip"></span></div>
+      </div>
+    </div>
+    <div class="story-nav">
+      <button class="btn alt" id="prev" type="button">上一個</button>
+      <button class="btn" id="next" type="button">下一個故事</button>
+      <div class="dots" id="dots" role="group" aria-label="故事列表"></div>
+    </div>
+    <h3 class="week-h">未來七日的星星</h3>
+    <div class="week" id="week"></div>
+  </section>
+
+  <section class="card" aria-labelledby="link-h">
+    <h2 id="link-h">去香港天文台看看</h2>
+    <p class="sub">官方資料以天文台網站為準，以下連結會在新分頁開啟。</p>
+    <div class="links">
+      <a class="link-card" href="https://www.hko.gov.hk/tc/gts/astronomy/astro_portal.html" target="_blank" rel="noopener">
+        <svg width="52" height="52" viewBox="0 0 100 100" style="color:#ffe58a" aria-hidden="true"><use href="#starface"/></svg>
+        <div><b>天文資料入口</b><span class="d">日出日落、月出月入、天象和曆書</span></div>
+      </a>
+      <a class="link-card" href="https://www.hko.gov.hk/tc/vis/vis_index.shtml" target="_blank" rel="noopener">
+        <svg width="52" height="52" viewBox="0 0 100 100" style="color:#a9c1ff" aria-hidden="true"><use href="#starface"/></svg>
+        <div><b>能見度專頁</b><span class="d">各區最新能見度，約每十分鐘更新</span></div>
+      </a>
+      <a class="link-card" href="https://www.hko.gov.hk/tc/index.html" target="_blank" rel="noopener">
+        <svg width="52" height="52" viewBox="0 0 100 100" style="color:#ffb7cb" aria-hidden="true"><use href="#starface"/></svg>
+        <div><b>天文台首頁</b><span class="d">天氣報告與最新天氣概況</span></div>
+      </a>
+    </div>
+  </section>
+
+  <footer>星月小站　月相於本頁以平均朔望月概算，可能與天文台公布相差約半日。</footer>
+</main>
+
+<script>
+(function () {
+  var TZ = 'Asia/Hong_Kong';
+  var SYN = 29.530588853;
+  var REF = Date.UTC(2000, 0, 6, 18, 14);
+
+  // twinkling sky
+  var sky = document.getElementById('sky');
+  for (var i = 0; i < 46; i++) {
+    var s = document.createElement('i');
+    s.style.left = (Math.random() * 100) + '%';
+    s.style.top = (Math.random() * 100) + '%';
+    var sz = 2 + Math.random() * 4;
+    s.style.width = s.style.height = sz + 'px';
+    s.style.animationDelay = (-Math.random() * 4) + 's';
+    s.style.animationDuration = (2.6 + Math.random() * 3) + 's';
+    sky.appendChild(s);
+  }
+
+  // date in Hong Kong
+  var now = new Date();
+  var parts = {};
+  new Intl.DateTimeFormat('en-US', { timeZone: TZ, year: 'numeric', month: 'numeric', day: 'numeric' })
+    .formatToParts(now).forEach(function (p) { parts[p.type] = p.value; });
+  var y = +parts.year, m = +parts.month, d = +parts.day;
+  var doy = Math.floor((Date.UTC(y, m - 1, d) - Date.UTC(y, 0, 0)) / 864e5);
+  document.getElementById('today').textContent =
+    new Intl.DateTimeFormat('zh-HK', { timeZone: TZ, year: 'numeric', month: 'long', day: 'numeric', weekday: 'long' }).format(now);
+
+  function fmtDay(ms) {
+    return new Intl.DateTimeFormat('zh-HK', { timeZone: TZ, month: 'long', day: 'numeric', weekday: 'short' }).format(new Date(ms));
+  }
+
+  // moon
+  var age = (((now.getTime() - REF) / 864e5) % SYN + SYN) % SYN;
+  var p = age / SYN;
+  var illum = (1 - Math.cos(2 * Math.PI * p)) / 2;
+  var phases = [
+    [0.03, '新月', '今晚月亮躲起來了，正好看星星。'],
+    [0.22, '眉月', '細細的月牙，像在對你微笑。'],
+    [0.28, '上弦月', '半個月亮出來散步了。'],
+    [0.47, '盈凸月', '月亮越吃越胖，快要圓了。'],
+    [0.53, '滿月', '今晚月亮圓滾滾，記得抬頭打招呼。'],
+    [0.72, '虧凸月', '月亮開始減肥，仍然亮晶晶。'],
+    [0.78, '下弦月', '另一半月亮出來散步了。'],
+    [0.97, '殘月', '纖細的月牙，清晨才最漂亮。'],
+    [1.01, '新月', '今晚月亮躲起來了，正好看星星。']
+  ];
+  var ph = phases.find(function (x) { return p < x[0]; });
+  document.getElementById('phase').textContent = ph[1];
+  document.getElementById('moonsay').textContent = ph[2];
+  document.getElementById('illum').textContent = '受光面約 ' + Math.round(illum * 100) + '%';
+  document.getElementById('age').textContent = age.toFixed(1) + ' 日';
+  var half = SYN / 2;
+  var toFull = age < half ? half - age : SYN - age + half;
+  var toNew = SYN - age;
+  document.getElementById('nextfull').textContent = fmtDay(now.getTime() + toFull * 864e5);
+  document.getElementById('nextnew').textContent = fmtDay(now.getTime() + toNew * 864e5);
+
+  function face(dark) {
+    var e = dark ? '#9db3f2' : '#060d22';
+    var b = dark ? '#5d72c6' : '#ff9fb8';
+    return '<ellipse cx="78" cy="94" rx="5.5" ry="7" fill="' + e + '"/>' +
+      '<ellipse cx="122" cy="94" rx="5.5" ry="7" fill="' + e + '"/>' +
+      '<ellipse cx="66" cy="114" rx="10" ry="6.5" fill="' + b + '"/>' +
+      '<ellipse cx="134" cy="114" rx="10" ry="6.5" fill="' + b + '"/>' +
+      '<path d="M89 117 Q100 129 111 117" fill="none" stroke="' + e + '" stroke-width="4" stroke-linecap="round"/>';
+  }
+  function litPath(pp) {
+    var R = 70, waning = pp > 0.5, q = waning ? 1 - pp : pp;
+    var k = Math.cos(2 * Math.PI * q), rx = Math.max(0.01, Math.abs(R * k));
+    var outer = waning ? 0 : 1;
+    var term = (k > 0 ? 0 : 1) ^ (waning ? 1 : 0);
+    return 'M100 30 A' + R + ' ' + R + ' 0 0 ' + outer + ' 100 170 A' + rx.toFixed(2) + ' ' + R + ' 0 0 ' + term + ' 100 30 Z';
+  }
+  var lp = litPath(p);
+  document.getElementById('moon').innerHTML =
+    '<defs><clipPath id="litclip"><path d="' + lp + '"/></clipPath></defs>' +
+    '<circle cx="100" cy="100" r="70" fill="#2a3f84"/>' + face(true) +
+    '<path d="' + lp + '" fill="#ffe58a"/>' +
+    '<g clip-path="url(#litclip)">' + face(false) + '</g>' +
+    '<circle cx="100" cy="100" r="70" fill="none" stroke="#060d22" stroke-width="6"/>' +
+    '<g fill="#a9c1ff"><circle cx="22" cy="40" r="3"/><circle cx="178" cy="30" r="4"/><circle cx="184" cy="150" r="3"/><circle cx="18" cy="160" r="4"/></g>';
+
+  // visibility
+  var levels = [
+    [5, '朦朧朦朧', '空氣有點迷濛，只剩最亮的星星和月亮肯露面。'],
+    [10, '有點煙霞', '遠處景色變淡，亮星勉強看到，暗星多數躲起來。'],
+    [20, '普通', '夜空不算通透，亮星和幾個星座圖案仍然找得到。'],
+    [30, '清晰', '空氣清爽，星星比平日多，適合找星座。'],
+    [99, '超通透', '難得的好天氣，趕快帶外套出門看星星。']
+  ];
+  var km = document.getElementById('km');
+  function updVis() {
+    var v = +km.value;
+    document.getElementById('kmv').textContent = v;
+    var lv = levels.find(function (x) { return v < x[0]; }) || levels[levels.length - 1];
+    document.getElementById('vtitle').textContent = lv[1];
+    document.getElementById('vtext').textContent = lv[2];
+    var hz = Math.max(0.06, Math.min(0.9, (30 - v) / 30 * 0.9));
+    document.getElementById('haze').setAttribute('opacity', hz.toFixed(2));
+    document.getElementById('sceneStars').setAttribute('opacity', (1 - hz * 0.6).toFixed(2));
+  }
+  km.addEventListener('input', updVis);
+  updVis();
+
+  // stories
+  var stories = [
+    { t: '牛郎與織女', c: '#ffe58a', tag: '中國傳說',
+      s: '織女星在天琴座，牛郎星在天鷹座，兩顆星隔著銀河遙遙相望。傳說他們一年只能在七夕見一次面，喜鵲會飛來搭成鵲橋。',
+      h: '夏季最好找。初冬日落後不久，仍可在西北至西面低空看到織女星和牛郎星。' },
+    { t: '北極星不搬家', c: '#a9c1ff', tag: '指路星',
+      s: '北極星在小熊座，幾乎永遠停在北方。以前的旅人迷路時，抬頭找到它，就知道哪邊是北。',
+      h: '香港位於北緯約22度，北極星的高度也約22度，只在北面低空，要有開闊的北方視野。' },
+    { t: '昴宿星團', c: '#ffb7cb', tag: '秋冬之星',
+      s: '西方叫它七姊妹，日本叫它「昴」，中國古代叫昴宿。肉眼大約看到六七顆小星緊緊靠在一起，其實裏面有上千顆星。',
+      h: '十一月黃昏後從東面升起，整晚可見，留意金牛座旁一小團藍白色的星。' },
+    { t: '參商不相見', c: '#bfe0ff', tag: '冬季星座',
+      s: '獵戶座中國稱參宿，另一邊的商宿屬天蠍座。兩者此起彼落，永遠不會同時在夜空出現，古人用它比喻親友分隔兩地。',
+      h: '獵戶座腰帶三星在十二月至三月最漂亮。十一月深夜約十一時後會從東面升起。' },
+    { t: '天狼星', c: '#fff4c2', tag: '最亮的恆星',
+      s: '天狼星是夜空最亮的恆星。古埃及人看到它在清晨重現，就知道尼羅河快要漲水。中國古人把它叫作「天狼」。',
+      h: '先找獵戶座腰帶三星，向左下方延長，就會見到特別亮的天狼星。冬季較易看到。' },
+    { t: '仙后座的大椅子', c: '#ff9fb8', tag: '秋冬星座',
+      s: '仙后座排成一個大大的「W」，傳說她是愛誇耀美貌的王后，被罰在天上繞著北極星轉圈，所以她有時會倒轉變成「M」。',
+      h: '秋冬晚上在北面天空，不需要太黑的環境也能找到，是新手好選擇。' },
+    { t: '北斗七星與四季', c: '#8fb0ff', tag: '中國星象',
+      s: '古人看北斗七星的斗柄指向哪方，就知道是甚麼季節。斗柄指東是春天，指南是夏天，指西是秋天，指北是冬天。',
+      h: '春夏晚上最容易找。秋冬在香港貼近北面地平線，常被建築物遮住。' },
+    { t: '啟明星與長庚星', c: '#ffd36e', tag: '其實是同一顆',
+      s: '清晨出現在東方的叫啟明，黃昏出現在西方的叫長庚。古人以為是兩顆星，其實都是金星，亮得像一盞小燈。',
+      h: '金星甚麼時候出現在晨昏，每年不同，出門前可翻查天文台天文資料。' },
+    { t: '飛馬座大四邊形', c: '#a9e0ff', tag: '秋季指路牌',
+      s: '秋天的夜空有一個大方框，那是飛馬座。順著它旁邊的星串，可以找到仙女座星系，那團光要走兩百多萬年才到達我們眼中。',
+      h: '十一月晚上在南至西南高空。仙女座星系很暗，市區光害大，要去郊外才有機會看到。' },
+    { t: '月亮上的玉兔', c: '#fff0a8', tag: '月亮傳說',
+      s: '傳說嫦娥飛到月亮上，身邊陪伴她的是搗藥的玉兔。滿月時留意月面的暗影，好像有一隻兔子在搗藥。',
+      h: '任何晴朗的夜晚都能看，滿月前後陰影最清楚，用肉眼已經足夠。' }
+  ];
+  var idx = doy % stories.length;
+  var weekEl = document.getElementById('week');
+  var weekBtns = [];
+  for (var w = 0; w < 7; w++) {
+    (function (off) {
+      var si = (doy + off) % stories.length;
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'day';
+      var dl = new Intl.DateTimeFormat('zh-HK', { timeZone: TZ, month: 'numeric', day: 'numeric', weekday: 'short' })
+        .format(new Date(now.getTime() + off * 864e5));
+      var l1 = document.createElement('span'); l1.textContent = off === 0 ? '今日 ' + dl : dl;
+      var l2 = document.createElement('b'); l2.textContent = stories[si].t;
+      b.appendChild(l1); b.appendChild(l2);
+      b.addEventListener('click', function () { show(si); });
+      weekEl.appendChild(b);
+      weekBtns.push([b, si]);
+    })(w);
+  }
+  var dots = document.getElementById('dots');
+  stories.forEach(function (_, i) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.setAttribute('aria-label', '第 ' + (i + 1) + ' 個故事');
+    b.addEventListener('click', function () { show(i); });
+    dots.appendChild(b);
+  });
+  function show(i) {
+    idx = (i + stories.length) % stories.length;
+    var s = stories[idx];
+    document.getElementById('stitle').textContent = s.t;
+    document.getElementById('stext').textContent = s.s;
+    document.getElementById('stip').textContent = s.h;
+    document.getElementById('stag').textContent = s.tag;
+    document.getElementById('storyStar').style.color = s.c;
+    Array.prototype.forEach.call(dots.children, function (b, j) {
+      if (j === idx) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
+    });
+  }
+  var baseShow = show;
+  show = function (i) {
+    baseShow(i);
+    weekBtns.forEach(function (x) {
+      if (x[1] === idx) x[0].setAttribute('aria-current', 'true'); else x[0].removeAttribute('aria-current');
+    });
+  };
+  document.getElementById('next').addEventListener('click', function () { show(idx + 1); });
+  document.getElementById('prev').addEventListener('click', function () { show(idx - 1); });
+  show(idx);
+})();
+</script>
+
+</body></html>
